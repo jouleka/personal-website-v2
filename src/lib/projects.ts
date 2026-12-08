@@ -13,6 +13,7 @@ export type DoodleKey =
   | "chat";
 
 export type Project = {
+  slug: string;
   name: string;
   eyebrow: string;
   audience: string;
@@ -29,6 +30,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "poffli",
     name: "Poffli",
     eyebrow: "Couple widgets / Flutter",
     audience: "For two people who leave each other little notes",
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     color: "bubble",
   },
   {
+    slug: "mothli",
     name: "Mothli",
     eyebrow: "EPUB reader / React + FastAPI",
     audience: "For readers picking up where they left off",
@@ -56,6 +59,7 @@ export const projects: Project[] = [
     color: "lilac",
   },
   {
+    slug: "mysigner",
     name: "MySigner",
     eyebrow: "Mobile delivery / Rails + Ruby",
     audience: "For mobile teams tired of release friction",
@@ -70,6 +74,7 @@ export const projects: Project[] = [
     color: "sun",
   },
   {
+    slug: "aichu",
     name: "Aichu",
     eyebrow: "Developer security / Rust",
     audience: "For developers using AI coding agents",
@@ -83,6 +88,7 @@ export const projects: Project[] = [
     color: "bubble",
   },
   {
+    slug: "subtitle-fm",
     name: "Subtitle.fm",
     eyebrow: "Media platform / SvelteKit + Bun",
     audience: "For subtitle teams and communities",
@@ -96,6 +102,7 @@ export const projects: Project[] = [
     color: "mint",
   },
   {
+    slug: "goldengo",
     name: "Goldengo",
     eyebrow: "Native iOS / Swift",
     audience: "For private, low-friction money tracking",
@@ -109,6 +116,7 @@ export const projects: Project[] = [
     color: "sun",
   },
   {
+    slug: "oopsfee",
     name: "OopsFee",
     eyebrow: "Accountability app / Expo",
     audience: "For promises that need consequences",
@@ -122,6 +130,7 @@ export const projects: Project[] = [
     color: "tomato",
   },
   {
+    slug: "optionsbot",
     name: "OptionsBot",
     eyebrow: "Research system / Python",
     audience: "For a single operator on an IBKR paper account",
@@ -135,6 +144,7 @@ export const projects: Project[] = [
     color: "mint",
   },
   {
+    slug: "polymarket-bot",
     name: "Polymarket Bot",
     eyebrow: "Market research / Python",
     audience: "For prediction-market strategy research",
@@ -148,6 +158,7 @@ export const projects: Project[] = [
     color: "lilac",
   },
   {
+    slug: "great-wall-of-ideas",
     name: "Great Wall of Ideas",
     eyebrow: "Community product / Next.js",
     audience: "For curious people with unfinished ideas",
@@ -162,6 +173,7 @@ export const projects: Project[] = [
     color: "bubble",
   },
   {
+    slug: "resume-builder",
     name: "Resume Builder",
     eyebrow: "Document system / React",
     audience: "For developers who want a maintainable CV",
@@ -177,6 +189,7 @@ export const projects: Project[] = [
     color: "sky",
   },
   {
+    slug: "chat-application",
     name: "Chat Application",
     eyebrow: "Realtime app / Angular",
     audience: "An early full-stack realtime product",
@@ -190,3 +203,7 @@ export const projects: Project[] = [
     color: "sun",
   },
 ];
+
+export function projectPath(project: Project) {
+  return `/work/${project.slug}`;
+}

@@ -45,3 +45,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 cloudflare-env.d.ts
+
+# Generated from portfolio project data and sketches before dev/build.
+/public/portfolio-previews/

@@ -1,0 +1,119 @@
+.folio {
+  --project-color: var(--sky);
+  max-width: 1080px;
+  overflow: visible;
+  padding-block: 124px 44px;
+}
+.folio-back, .folio-inline, .folio-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  font-weight: 700;
+}
+.folio-back { color: var(--ink-soft); font-size: .9rem; }
+.folio a:hover:not(.btn) { text-decoration: underline; text-underline-offset: .22em; }
+.folio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 25%);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  padding: 44px 0 56px;
+}
+.folio-label {
+  font: 600 .76rem/1.6 var(--font-mono), monospace;
+  color: var(--ink-soft);
+  letter-spacing: .035em;
+}
+.folio h1, .folio h2, .folio h3, .folio p, .folio dl, .folio dd { margin: 0; }
+.folio h1 {
+  margin-block: .14em;
+  font-size: clamp(3.15rem, 7vw, 6.9rem);
+  line-height: .99;
+  font-weight: 800;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.folio-subject {
+  font: 700 clamp(1.5rem, 3vw, 2.5rem)/1.13 var(--font-hand), cursive;
+}
+.folio .folio-intro { max-width: 60ch; margin-top: 1.15rem; line-height: 1.62; }
+.folio .detail__links { margin-top: 1.45rem; }
+.folio-art {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 10px;
+  background: var(--project-color);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-lg);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(4deg);
+}
+.folio-art::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 32%;
+  height: 20px;
+  transform: rotate(-8deg);
+  background: #eedab2ed;
+  border: 1px solid #776e5b60;
+}
+.folio-art svg { width: 69%; height: 69%; }
+.folio-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 84px);
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(28px, 5vw, 56px);
+}
+.folio-story h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3.1rem);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.folio-story p { margin-top: 1em; max-width: 65ch; line-height: 1.7; }
+.folio-story section + section { margin-top: 2.4rem; }
+.folio-story h3 { margin-top: 1rem; font-size: 1.35rem; font-weight: 750; line-height: 1.15; }
+.folio-note {
+  padding: clamp(18px, 3vw, 28px);
+  border: 2px solid var(--ink);
+  border-radius: var(--wobble);
+  background: var(--paper-hi);
+  box-shadow: 4px 4px 0 var(--project-color);
+}
+.folio-note h2 { font: 700 1.85rem/1.15 var(--font-hand), cursive; }
+.folio-note h2:not(:first-child) { margin-top: 1.2em; }
+.folio-note p, .folio-note dl { margin-top: .7em; }
+.folio-note dt { margin-top: .7rem; font-weight: 750; }
+.folio-note dd, .folio-note p { line-height: 1.55; }
+.folio-tags {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin: 1rem 0 0; padding: 0; list-style: none;
+}
+.folio-tags li { padding: 3px 8px; border: 1px solid var(--ink); border-radius: 5px; font-size: .78rem; }
+.folio-inline { text-decoration: underline; text-underline-offset: .18em; }
+.folio-note .folio-inline { margin-top: .9rem; }
+.folio-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding-top: 24px; border-top: 2px dashed var(--line); }
+.resume-job { padding-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
+.resume-job .folio-label { margin-top: 1.4rem; }
+.resume-job h3, .resume-job .resume-role { margin-top: .25em; }
+.resume-role { font-weight: 650; }
+@media (max-width: 700px) {
+  .folio { padding-top: 100px; }
+  .folio-hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px 32px; gap: 22px; }
+  .folio-hero .folio-art { width: 104px; grid-row: 1; margin: 4px 6px 0; }
+  .folio-spread { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .site-header, .folio-back, .folio-art, .folio-bottom, .folio .detail__links { display: none; }
+  .folio { width: 100%; padding: 0; }
+  .folio-hero, .folio-spread { display: block; padding-block: 1rem; }
+  .folio .folio-note { box-shadow: none; margin-top: 1rem; }
+  .resume-job { break-inside: avoid; }
+}

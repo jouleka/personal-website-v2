@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { projects } from "@/lib/projects";
 import { AnimatePresence, motion } from "framer-motion";
@@ -153,9 +155,9 @@ export default function About() {
               users clicking things in the wrong order. Making it work is step
               one. Making it good is the fun bit.
             </p>
-            <a className="text-link" href="/resume.pdf" target="_blank" rel="noreferrer">
-              Grab my résumé <ArrowUpRight size={18} />
-            </a>
+            <Link className="text-link" href="/resume">
+              Read my résumé <ArrowUpRight size={18} />
+            </Link>
           </div>
 
           <ul className="facts">

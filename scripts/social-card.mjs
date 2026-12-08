@@ -22,7 +22,7 @@ const C = {
   bubble: "#ff9ecb",
 };
 
-function fonts(root) {
+export function fonts(root) {
   const dir = path.join(root, "scripts/fonts");
   const bricolage = fontkit.openSync(path.join(dir, "BricolageGrotesque.ttf"));
   const caveat = fontkit.openSync(path.join(dir, "Caveat.ttf"));
@@ -34,7 +34,7 @@ function fonts(root) {
 }
 
 /** Lays out `text` and returns its outline path plus measured width. */
-function outline(font, text, size, x, y, tracking = 0) {
+export function outline(font, text, size, x, y, tracking = 0) {
   const scale = size / font.unitsPerEm;
   const run = font.layout(text);
   let pen = 0;

@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
-import { projects } from "@/lib/projects";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { projects, projectPath } from "@/lib/projects";
 import { Doodle } from "./doodles";
 import { Eyebrow, Highlight, Reveal } from "./ink";
 
@@ -223,7 +224,7 @@ export default function Work() {
                 {pad(top)} <i>/</i> {projects.length}
               </span>
               <span className="detail__eyebrow">{project.eyebrow}</span>
-              <h3 className="detail__name">{project.name}</h3>
+              <h3 className="detail__name"><Link href={projectPath(project)}>{project.name}</Link></h3>
               <p className="detail__audience">{project.audience}</p>
               <p className="detail__description">{project.description}</p>
               <div className="detail__tags">
@@ -232,6 +233,7 @@ export default function Work() {
                 ))}
               </div>
               <div className="detail__links">
+                <Link className="btn btn--paper" href={projectPath(project)}>Case study <ArrowRight size={17} /></Link>
                 <a className="btn btn--ink" href={project.url} target="_blank" rel="noreferrer">
                   {project.url.includes("github.com") ? "Read the code" : "Visit site"}
                   <ArrowUpRight size={17} />
@@ -252,24 +254,20 @@ export default function Work() {
         </div>
       </div>
 
-      <Reveal className="index">
-        <span className="index__title">Or pick one straight from the index:</span>
+      <nav className="index" id="project-index" aria-label="Project case studies">
+        <h3 className="index__title">Inside each project</h3>
         <ol className="index__list">
           {projects.map((p, i) => (
-            <li key={p.name}>
-              <button
-                type="button"
-                className={`index__chip index__chip--${p.color}${i === top ? " is-active" : ""}`}
-                onClick={() => bringToTop(i)}
-                aria-pressed={i === top}
-              >
-                <span>{pad(i)}</span>
-                {p.name}
+            <li key={p.slug} className={`index__chip index__chip--${p.color}${i === top ? " is-active" : ""}`}>
+              <Link href={projectPath(p)}>{p.name} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <button type="button" onClick={() => bringToTop(i)} aria-pressed={i === top}
+                aria-label={`Preview ${p.name} in the card pile`} title={`Preview ${p.name} in the card pile`}>
+                <Layers size={16} aria-hidden="true" />
               </button>
             </li>
           ))}
         </ol>
-      </Reveal>
+      </nav>
     </section>
   );
 }

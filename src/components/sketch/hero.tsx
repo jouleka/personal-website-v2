@@ -1,3 +1,4 @@
+import Link from "next/link";
 import WhatsAppLink from "./whatsapp-link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ShippingMachine from "./shipping-machine";
@@ -46,14 +47,12 @@ export default function Hero() {
           <a href="#work" className="btn btn--ink">
             See the work <ArrowDown size={18} />
           </a>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href="/resume"
             className="hero__resume"
           >
             Résumé <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
         <Sparkle className="hero__sparkle hero__sparkle--a" color="var(--bubble)" />
         <Sparkle className="hero__sparkle hero__sparkle--b" color="var(--sun)" />

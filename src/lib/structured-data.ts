@@ -1,4 +1,4 @@
-import { projects } from "@/lib/projects";
+import { projects, projectPath } from "@/lib/projects";
 import {
   absoluteUrl,
   CONTACT_EMAIL,
@@ -78,7 +78,7 @@ export function homeJsonLd() {
           "Developer tools",
         ],
         sameAs: socialProfiles.map((profile) => profile.href),
-        subjectOf: { "@type": "DigitalDocument", name: "Résumé", url: absoluteUrl("/resume.pdf") },
+        subjectOf: { "@type": "DigitalDocument", name: "Résumé", url: absoluteUrl("/resume") },
       },
       {
         "@type": "ItemList",
@@ -88,6 +88,7 @@ export function homeJsonLd() {
         itemListElement: projects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
+          url: absoluteUrl(projectPath(project)),
           item: {
             "@type": "SoftwareSourceCode",
             name: project.name,
