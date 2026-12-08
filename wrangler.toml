@@ -23,7 +23,7 @@ bucket_name = "personal-website-v2-cache"
 # Secrets are set with `wrangler secret put <NAME>` (never committed). Listing
 # them here types the Worker env and makes deploys fail if one is missing.
 [secrets]
-required = ["RESEND_API_KEY", "RESEND_FROM_EMAIL", "EMAIL_TO", "TURNSTILE_SECRET_KEY"]
+required = ["RESEND_API_KEY", "RESEND_FROM_EMAIL", "EMAIL_TO", "TURNSTILE_SECRET_KEY", "WHATSAPP_NUMBER"]
 
 # Namespaces are specific to this portfolio. Counters are per Cloudflare location.
 [[ratelimits]]

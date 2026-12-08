@@ -36,6 +36,7 @@ export async function verifyTurnstile(
   request: Request,
   secret: string | undefined,
   fetcher: typeof fetch = fetch,
+  expectedAction: "contact" | "whatsapp" = TURNSTILE_ACTION,
 ): Promise<TurnstileResult> {
   if (!secret) {
     console.error("Contact verification not configured: missing TURNSTILE_SECRET_KEY");
@@ -76,7 +77,7 @@ export async function verifyTurnstile(
     return { ok: false, status: 403, error: "We couldn't verify you're human. Please try again." };
   }
   // Dummy secrets do not echo the widget's action, so only enforce it for real keys.
-  if (!isTurnstileTestSecret(secret) && outcome.action !== TURNSTILE_ACTION) {
+  if (!isTurnstileTestSecret(secret) && outcome.action !== expectedAction) {
     return { ok: false, status: 403, error: "We couldn't verify you're human. Please try again." };
   }
   return { ok: true };

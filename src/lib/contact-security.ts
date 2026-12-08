@@ -85,8 +85,8 @@ export function contactBodyError(error: unknown): Response {
 
 export function isContactPath(pathname: string): boolean {
   try {
-    return decodeURIComponent(pathname).replace(/\/+/g, "/").replace(/\/$/, "").toLowerCase() ===
-      "/api/send-email";
+    const path = decodeURIComponent(pathname).replace(/\/+/g, "/").replace(/\/$/, "").toLowerCase();
+    return path === "/api/send-email" || path === "/api/whatsapp";
   } catch {
     return false;
   }
