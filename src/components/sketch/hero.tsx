@@ -1,3 +1,4 @@
+import WhatsAppLink from "./whatsapp-link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ShippingMachine from "./shipping-machine";
 import { Circled, Highlight, Sparkle } from "./ink";
@@ -41,6 +42,7 @@ export default function Hero() {
           fix. If nothing annoys me, I build something anyway.
         </p>
         <div className="hero__actions">
+          <WhatsAppLink />
           <a href="#work" className="btn btn--ink">
             See the work <ArrowDown size={18} />
           </a>
@@ -48,7 +50,7 @@ export default function Hero() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="btn btn--paper"
+            className="hero__resume"
           >
             Résumé <ArrowUpRight size={18} />
           </a>

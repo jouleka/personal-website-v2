@@ -81,7 +81,7 @@ const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile(
           sitekey: TURNSTILE_SITE_KEY,
           action,
           theme: "light",
-          size: "flexible",
+          size: container.current.clientWidth < 300 ? "compact" : "flexible",
           callback: (token: string) => callbacks.current.onToken(token),
           // The widget refreshes expired tokens itself; just drop the stale one.
           "expired-callback": () => callbacks.current.onToken(null),

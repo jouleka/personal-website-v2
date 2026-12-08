@@ -2146,3 +2146,54 @@ main {
   font-weight: 700;
   color: var(--ink-soft);
 }
+
+/* WhatsApp contact */
+.btn--whatsapp {
+  background: var(--mint);
+  color: var(--ink);
+}
+.hero__actions {
+  align-items: center;
+}
+.hero__resume, .whatsapp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.whatsapp-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.whatsapp-card {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  width: min(100%, 420px);
+  padding: clamp(15px, 4vw, 32px);
+  background: var(--paper-hi);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble-lg);
+  box-shadow: var(--shadow);
+}
+.whatsapp-card > svg {
+  fill: var(--mint);
+}
+.whatsapp-card h1 {
+  margin: 0;
+  line-height: 1;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+}
+.whatsapp-card p {
+  margin: 0;
+}
+
+.whatsapp-card > div {
+  width: 100%;
+  min-width: 0;
+}

@@ -84,7 +84,7 @@ test("only Cloudflare's edge IP is used, ignoring spoofed forwarded IP", async (
   assert.equal(await res.text(), "{}");
 });
 test("encoded, case and slash variants are guarded", () => {
-  for (const path of ["/api/send-email", "/api/send-email/", "/API/SEND-EMAIL", "/api/%73end-email", "/api%2fsend-email", "/api//send-email"]) {
+  for (const path of ["/api/whatsapp", "/api/whatsapp/", "/api/send-email", "/api/send-email/", "/API/SEND-EMAIL", "/api/%73end-email", "/api%2fsend-email", "/api//send-email"]) {
     assert.equal(isContactPath(path), true, path);
   }
   for (const path of ["/api/send-email-other", "/api/%ZZ", "/"]) assert.equal(isContactPath(path), false);

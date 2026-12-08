@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppLink from "./whatsapp-link";
 import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
@@ -98,6 +99,7 @@ export default function Contact() {
             (rude, but fair)? Write me a letter. It folds itself into a paper
             plane and flies straight to my inbox.
           </p>
+          <WhatsAppLink />
           <div className="contact__email">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <button type="button" onClick={copyEmail} aria-label="Copy email address">

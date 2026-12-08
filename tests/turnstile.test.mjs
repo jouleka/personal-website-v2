@@ -95,3 +95,11 @@ test("Cloudflare dummy secrets work on localhost only", async () => {
   assert.equal(live.status, 503);
   assert.equal(calls.length, 2);
 });
+
+test("WhatsApp and email tokens are scoped to their respective actions", async () => {
+  const verify = (action, expected) => verifyTurnstile("tok", request(), REAL_SECRET,
+    siteverify({ success: true, action }).fetcher, expected);
+  assert.equal((await verify("whatsapp", "whatsapp")).ok, true);
+  assert.equal((await verify("contact", "whatsapp")).status, 403);
+  assert.equal((await verify("whatsapp", "contact")).status, 403);
+});
