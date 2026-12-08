@@ -56,6 +56,9 @@
     "sharp": "$sharp",
     "@next/eslint-plugin-next": {
       "fast-glob": "$fast-glob"
+    },
+    "@node-minify/terser": {
+      "terser": "5.51.4"
     }
   }
 }
