@@ -6,6 +6,7 @@ type PageMetadata = {
   description: string;
   path: string;
   socialDescription?: string;
+  preview?: { url: string; alt: string };
   // Use the title as-is instead of the "%s | Jurgen Leka" template.
   absoluteTitle?: boolean;
 };
@@ -18,6 +19,7 @@ export function pageMetadata({
   path,
   socialDescription = description,
   absoluteTitle = false,
+  preview = SOCIAL_IMAGE,
 }: PageMetadata): Metadata {
   const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   return {
@@ -31,7 +33,7 @@ export function pageMetadata({
       url: path,
       title: socialTitle,
       description: socialDescription,
-      images: [SOCIAL_IMAGE],
+      images: [{ ...preview, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
@@ -39,7 +41,7 @@ export function pageMetadata({
       creator: TWITTER_HANDLE,
       title: socialTitle,
       description: socialDescription,
-      images: [{ url: SOCIAL_IMAGE.url, alt: SOCIAL_IMAGE.alt }],
+      images: [preview],
     },
   };
 }

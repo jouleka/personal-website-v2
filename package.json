@@ -9,8 +9,8 @@
   "scripts": {
     "brand:generate": "node scripts/generate-brand-assets.mjs",
     "dev": "next dev",
-    "predev": "npm run cf:typegen",
-    "prebuild": "npm run cf:typegen",
+    "predev": "npm run cf:typegen && npm run previews",
+    "prebuild": "npm run cf:typegen && npm run previews",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
@@ -18,7 +18,8 @@
     "cf:typegen": "wrangler types cloudflare-env.d.ts --env-interface CloudflareEnv",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "pages:build": "opennextjs-cloudflare build"
+    "pages:build": "opennextjs-cloudflare build",
+    "previews": "node scripts/portfolio-previews.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.9",

@@ -13,13 +13,16 @@ import { pageMetadata } from "@/lib/metadata";
 import { serializeJsonLd, SITE_DESCRIPTION, SITE_TITLE, SOCIAL_DESCRIPTION } from "@/lib/site";
 import { homeJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = pageMetadata({
-  title: SITE_TITLE,
-  absoluteTitle: true,
-  description: SITE_DESCRIPTION,
-  socialDescription: SOCIAL_DESCRIPTION,
-  path: "/",
-});
+export const metadata: Metadata = {
+  verification: { other: { "msvalidate.01": "10A38CECFDD7320EA716D73F27369251" } },
+  ...pageMetadata({
+    title: SITE_TITLE,
+    absoluteTitle: true,
+    description: SITE_DESCRIPTION,
+    socialDescription: SOCIAL_DESCRIPTION,
+    path: "/",
+  }),
+};
 
 const tape = ["LESS TALK", "MORE SHIPPING", "CODE", "SHIP", "REPEAT", "ONE MORE SIDE PROJECT"];
 

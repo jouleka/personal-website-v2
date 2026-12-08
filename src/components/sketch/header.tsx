@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,7 +14,8 @@ const links = [
   { href: "#contact", label: "Contact", note: "say hey" },
 ];
 
-export default function Header() {
+export default function Header({ home = true }: { home?: boolean }) {
+  const homePath = home ? "" : "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -43,7 +46,7 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="site-header__bar">
-        <a href="#hero" className="brand" aria-label="Jurgen Leka, back to the top">
+        <a href={home ? "#hero" : "/"} className="brand" aria-label="Jurgen Leka, homepage">
           {/* Inlined from public/logo-mark.svg so a cached old copy can't linger. */}
           <svg className="brand__mark" viewBox="0 0 96 96" width="40" height="40" aria-hidden="true">
             <path d="M40 28h16v28c0 18-12 28-30 28H12V68h14c9 0 14-4 14-12V28Z" fill="var(--ink)" />
@@ -58,7 +61,7 @@ export default function Header() {
 
         <nav className="nav" aria-label="Main navigation">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="nav__link">
+            <a key={link.href} href={homePath + link.href} className="nav__link">
               {link.label}
               <svg aria-hidden="true" viewBox="0 0 100 14" preserveAspectRatio="none">
                 <path d="M3 9 C24 3 44 12 62 7 C76 3 88 10 97 6" />
@@ -67,14 +70,12 @@ export default function Header() {
           ))}
         </nav>
 
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          href="/resume"
           className="sticky-note"
         >
           Résumé <ArrowUpRight size={15} />
-        </a>
+        </Link>
 
         <button
           ref={toggleRef}
@@ -110,7 +111,7 @@ export default function Header() {
                   animate={{ opacity: 1, x: 0, rotate: i % 2 ? 1.5 : -1.5 }}
                   transition={{ delay: 0.15 + i * 0.07, type: "spring", stiffness: 200, damping: 16 }}
                 >
-                  <a href={link.href} onClick={() => setOpen(false)}>
+                  <a href={homePath + link.href} onClick={() => setOpen(false)}>
                     <span className="mobile-menu__n">0{i + 1}</span>
                     {link.label}
                     <span className="mobile-menu__note">{link.note}</span>
@@ -118,15 +119,13 @@ export default function Header() {
                 </motion.li>
               ))}
             </ul>
-            <a
+            <Link
               className="btn btn--paper"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume"
               onClick={() => setOpen(false)}
             >
               Résumé <ArrowUpRight size={18} />
-            </a>
+            </Link>
           </motion.nav>
         )}
       </AnimatePresence>

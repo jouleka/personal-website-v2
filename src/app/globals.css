@@ -1140,20 +1140,24 @@ main {
 }
 .index__chip {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  align-items: stretch;
   border: 2.5px solid var(--ink);
   border-radius: var(--wobble);
   background: var(--paper-hi);
   font-weight: 700;
   transition: transform 0.15s var(--ease-out), background 0.2s, box-shadow 0.15s;
 }
-.index__chip span {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  color: var(--ink-soft);
+.index__chip a, .index__chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
 }
+.index__chip a { padding: 6px 12px; }
+.index__chip a:hover { text-decoration: underline; }
+.index__chip button { width: 44px; border-left: 1px solid var(--ink); }
+.index__chip button:hover { background: var(--paper-hi); border-radius: 0 6px 6px 0; }
 .index__chip:hover {
   transform: translateY(-3px) rotate(-2deg);
   box-shadow: 3px 3px 0 var(--ink);

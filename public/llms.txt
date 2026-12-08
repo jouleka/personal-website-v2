@@ -2,7 +2,7 @@
 
 > Jurgen Leka is a software engineer with six years of shipping web apps, mobile apps and developer tools for teams across Europe and the US, mostly in React, Next.js, Angular and Node.js. He usually ends up owning frontend architecture, large migrations and release days. After hours he builds iOS apps, release tools, local-first software and AI experiments.
 
-This is his personal portfolio at https://jurgenleka.com. The site is a single page with sections for selected work, about, career journey and contact.
+This is his personal portfolio at https://jurgenleka.com. The homepage links to project case studies, career history and contact details.
 
 ## Experience
 
@@ -14,22 +14,23 @@ This is his personal portfolio at https://jurgenleka.com. The site is a single p
 ## Key pages
 
 - [Portfolio](https://jurgenleka.com/): selected work, about, journey and contact form
+- [Résumé](https://jurgenleka.com/resume)
 - [Résumé (PDF)](https://jurgenleka.com/resume.pdf): full CV
 
 ## Projects
 
-- [Poffli](https://poffli.app) lets two people share drawings and handwritten notes through Home Screen widgets.
-- [Mothli](https://mothli.com) is an EPUB reader with an AI companion that remembers the story up to your bookmark. Source: https://github.com/jouleka/mothli
-- [MySigner](https://mysigner.dev): Rails dashboard, API and Ruby CLI that turn mobile app signing and store delivery (TestFlight, Google Play) into one repeatable workflow. Source: https://github.com/jouleka/my-signer
-- [Aichu](https://github.com/jouleka/aichu): Rust local proxy that swaps secret-shaped values in prompts sent by AI coding agents for typed placeholders, then restores them in streamed responses.
-- [Subtitle.fm](https://github.com/jouleka/subtitle-fm): AI-assisted subtitle production platform with waveform timing, glossaries, realtime collaboration, reviews, GPU transcription and a Stremio add-on (SvelteKit, Bun, Python, Yjs).
-- [Goldengo](https://github.com/jouleka/goldengo): native iOS personal-finance app with local statement parsing, budgets, goals, widgets, App Shortcuts and optional private CloudKit sync (SwiftUI, SwiftData).
-- [OopsFee](https://github.com/jouleka/Oops-fee): cross-platform accountability app for promises with verification, optional stakes and reminders (React Native, Expo, Supabase, Stripe).
-- [OptionsBot](https://github.com/jouleka/optionsbot): paper-only options research, alerting and opt-in execution with deterministic risk gates and a kill switch (Python, IBKR).
-- [Polymarket Bot](https://github.com/jouleka/polymarket-bot): paper-only prediction-market research lab where a separate execution and risk service validates every agent-proposed trade (Python).
-- [Great Wall of Ideas](https://www.greatwallofideas.com): community wall for publishing, discussing and remixing ideas in realtime (Next.js, Supabase). Source: https://github.com/jouleka/great-wall-of-ideas
-- [Resume Builder](https://github.com/jouleka/cv-template): typed, configurable, print-ready resume system (React, TypeScript, Vite).
-- [Chat Application](https://github.com/jouleka/Chat-Application): WhatsApp-inspired Angular realtime chat client with direct and group conversations over STOMP/SockJS.
+- [Poffli](https://jurgenleka.com/work/poffli) lets two people share drawings and handwritten notes through Home Screen widgets.
+- [Mothli](https://jurgenleka.com/work/mothli) is an EPUB reader with an AI companion that remembers the story up to your bookmark. Source: https://github.com/jouleka/mothli
+- [MySigner](https://jurgenleka.com/work/mysigner): Rails dashboard, API and Ruby CLI that turn mobile app signing and store delivery (TestFlight, Google Play) into one repeatable workflow. Source: https://github.com/jouleka/my-signer
+- [Aichu](https://jurgenleka.com/work/aichu): Rust local proxy that swaps secret-shaped values in prompts sent by AI coding agents for typed placeholders, then restores them in streamed responses.
+- [Subtitle.fm](https://jurgenleka.com/work/subtitle-fm): AI-assisted subtitle production platform with waveform timing, glossaries, realtime collaboration, reviews, GPU transcription and a Stremio add-on (SvelteKit, Bun, Python, Yjs).
+- [Goldengo](https://jurgenleka.com/work/goldengo): native iOS personal-finance app with local statement parsing, budgets, goals, widgets, App Shortcuts and optional private CloudKit sync (SwiftUI, SwiftData).
+- [OopsFee](https://jurgenleka.com/work/oopsfee): cross-platform accountability app for promises with verification, optional stakes and reminders (React Native, Expo, Supabase, Stripe).
+- [OptionsBot](https://jurgenleka.com/work/optionsbot): paper-only options research, alerting and opt-in execution with deterministic risk gates and a kill switch (Python, IBKR).
+- [Polymarket Bot](https://jurgenleka.com/work/polymarket-bot): paper-only prediction-market research lab where a separate execution and risk service validates every agent-proposed trade (Python).
+- [Great Wall of Ideas](https://jurgenleka.com/work/great-wall-of-ideas): community wall for publishing, discussing and remixing ideas in realtime (Next.js, Supabase). Source: https://github.com/jouleka/great-wall-of-ideas
+- [Resume Builder](https://jurgenleka.com/work/resume-builder): typed, configurable, print-ready resume system (React, TypeScript, Vite).
+- [Chat Application](https://jurgenleka.com/work/chat-application): WhatsApp-inspired Angular realtime chat client with direct and group conversations over STOMP/SockJS.
 
 ## Skills
 
