@@ -46,11 +46,11 @@ test("hooks block staged credentials, forced build output, and secrets removed b
   git(0, "config", "user.name", "Hook test");
   git(0, "config", "user.email", "test@example.invalid");
   git(0, "config", "commit.gpgsign", "false");
-  for (const path of [".githooks", "scripts", ".gitignore"]) {
+  for (const path of ["scripts", ".gitignore"]) {
     cpSync(new URL(`../${path}`, import.meta.url), join(dir, path), { recursive: true });
   }
   run(0, process.execPath, "scripts/install-git-hooks.mjs");
-  git(0, "add", ".githooks", "scripts", ".gitignore");
+  git(0, "add", "scripts", ".gitignore");
   git(0, "commit", "-qm", "Clean baseline");
   git(0, "init", "--bare", "-q", "receiver.git");
   git(0, "remote", "add", "receiver", join(dir, "receiver.git"));
