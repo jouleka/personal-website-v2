@@ -1,7 +1,7 @@
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from "next/constants.js";
 import { securityHeaders } from "./security-headers.mjs";
-
-initOpenNextCloudflareForDev();
+import { checkBuildEnv } from "./scripts/check-build-env.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -71,4 +71,8 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase) {
+  if (phase === PHASE_DEVELOPMENT_SERVER) initOpenNextCloudflareForDev();
+  if (phase === PHASE_PRODUCTION_BUILD) checkBuildEnv();
+  return nextConfig;
+}
