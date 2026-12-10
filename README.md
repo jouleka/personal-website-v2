@@ -51,11 +51,13 @@ The custom JL monogram combines a curved J, squared L, and a tomato accent in th
 git clone https://github.com/jouleka/personal-website-v2.git
 cd personal-website-v2
 npm ci
-cp .env.example .env.local
+cp .env.example .dev.vars
 npm run dev
 ```
 
-Open <http://localhost:3000>. The site renders without contact-form credentials; configure the values documented in `.env.example` to send messages.
+Open <http://localhost:3000>. The site renders without contact-form credentials; configure the values documented in `.env.example` to send messages. OpenNext bundles Next.js env files for every mode, so put local contact credentials in the ignored `.dev.vars` file. Production reads Cloudflare Worker secrets.
+
+`npm ci` installs Git hooks that check staged files and outgoing commits for private env files, generated build directories, and Resend keys.
 
 ## Verification
 
