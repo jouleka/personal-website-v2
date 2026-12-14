@@ -74,6 +74,23 @@ export default async function CaseStudy(props: Props) {
           <p>{study.problem}</p>
           <p>{study.decision}</p>
           <p>{study.implementation}</p>
+          {project.doodle === "mothli" && (
+            <>
+              <h3>Can a book club read the whole story in one meeting?</h3>
+              <p>
+                I counted the words in 791 editions from Project Gutenberg so a group could
+                pick a story by the time they have. The edition I used for{" "}
+                <a className="folio-inline" href="https://mothli.com/library/reading-plans/the-yellow-wallpaper">The Yellow Wallpaper</a>{" "}
+                has 6,085 words. At 250 words a minute, that leaves about 35 minutes of an hour
+                to talk about why the narrator hides her writing.
+              </p>
+              <p>
+                In the <a className="folio-inline" href="https://mothli.com/library/reading-plans">reading plans</a>,
+                I kept the passages folded away. Everyone can print the same schedule and
+                open each question when the group gets there.
+              </p>
+            </>
+          )}
         </section>
         <aside className="folio-note">
           <h2>In practice</h2>
